@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "research-workflow",
+      "required": true,
+      "origin": "bundled",
+      "source": "skills/research-workflow",
+      "runtime_status": "STDLIB_CLI_AND_TEMPLATES"
+    },
+    {
+      "name": "physics-signal-modeling",
+      "required": false,
+      "origin": "companion",
+      "source": "skills/physics-signal-modeling",
+      "runtime_status": "OPTIONAL_NUMPY"
+    },
+    {
+      "name": "scientific-brainstorming",
+      "required": false,
+      "origin": "third_party",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "revision": "92ace75ac21efe19a620434e0ca4e356081fe807",
+      "source_path": "skills/scientific-brainstorming",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "literature-review",
+      "required": false,
+      "origin": "third_party",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "revision": "92ace75ac21efe19a620434e0ca4e356081fe807",
+      "source_path": "skills/literature-review",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "statistical-analysis",
+      "required": false,
+      "origin": "third_party",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "revision": "92ace75ac21efe19a620434e0ca4e356081fe807",
+      "source_path": "skills/statistical-analysis",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-academic-search",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-academic-search",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-writing",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-writing",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-polishing",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-polishing",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-reviewer",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-reviewer",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-response",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-response",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-data",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-data",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "nature-paper2ppt",
+      "required": false,
+      "origin": "third_party",
+      "source": "Yuan1z0825/nature-skills",
+      "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+      "source_path": "skills/nature-paper2ppt",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "scientific-figure",
+      "required": false,
+      "origin": "optional",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "research-paper-writer",
+      "required": false,
+      "origin": "optional",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "review-msor-manuscripts",
+      "required": false,
+      "origin": "optional",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    },
+    {
+      "name": "cumcm-modeling-analyst",
+      "required": false,
+      "origin": "optional",
+      "runtime_status": "OPTIONAL_NOT_TESTED"
+    }
+  ],
+  "shared_resource": {
+    "name": "nature-shared",
+    "source": "Yuan1z0825/nature-skills",
+    "revision": "e605b35611ab2849af46d0cf7831aefdcf85be07",
+    "source_path": "skills/nature-shared"
+  }
+}

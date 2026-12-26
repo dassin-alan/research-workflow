@@ -1,0 +1,4 @@
+interface:
+  display_name: "Physics Signal Modeling"
+  short_description: "Test conservation, censoring, sampling gaps and leakage"
+  default_prompt: "Use $physics-signal-modeling to check my sensor model and explain what the diagnostics establish."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研工作流"
+  short_description: "管理选题、文献、设计、数据、分析、图表与论文的持续科研流程"
+  default_prompt: "使用 $research-workflow 读取当前科研项目状态，说明当前阶段用途、已有证据与下一步，并继续可执行工作。"

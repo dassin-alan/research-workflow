@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+data/raw/
+data/derived/
+results/
+.research/literature/papers/
+.research/analysis/logs/
