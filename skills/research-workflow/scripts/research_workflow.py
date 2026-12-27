@@ -34,8 +34,11 @@ def emit(value: object) -> None:
 
 
 def digest(path: Path) -> str:
+    checksum = hashlib.sha256()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
 
 
 def local_path(root: Path, relative: str) -> Path:
@@ -397,11 +400,15 @@ def snapshot(args: argparse.Namespace) -> int:
     if args.kind == "archive" and not names:
         raise ValueError("Archive snapshots need explicit --path selections")
     relative = ".research/data/raw_manifest.json" if args.kind == "raw" else ".research/archive/manifest.json"
-    if relative in names:
+    # Compare resolved paths before writing. A spelling such as ./state.json
+    # must not let a changing control file into a reproducibility manifest.
+    paths = {local_path(root, name) for name in names}
+    if local_path(root, relative) in paths:
         raise ValueError("A manifest cannot include itself")
-    if any(name in {".research/state.json", ".research/reviews.jsonl"} for name in names):
+    live = {local_path(root, name) for name in (".research/state.json", ".research/reviews.jsonl")}
+    if paths & live:
         raise ValueError("Live state/review records change during advance; select stable research deliverables instead")
-    records = [file_record(root, name) for name in sorted(set(names))]
+    records = [file_record(root, name) for name in sorted(path.relative_to(root).as_posix() for path in paths)]
     value = {"captured_at":now(), "files":records}
     save_json(local_path(root, relative), value)
     emit({"manifest":relative, "file_count":len(records), "meaning":"Current file baseline, not data authenticity"})

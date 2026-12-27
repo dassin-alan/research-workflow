@@ -41,6 +41,10 @@ Copy either complete folder under `skills/` to your agent’s skills directory, 
 - “Use `$research-workflow` to resume this study and identify the first unsupported claim.”
 - “Use `$physics-signal-modeling` to test whether a future meter reading changes an earlier forecast.”
 
+## Can the archive verify itself?
+
+Try the [archive regression](docs/engineering.md) with a disposable study. Select the same file twice under different spellings, then try to include the archive manifest itself. The first operation records a single file. The second must leave the manifest byte-for-byte intact.
+
 ## Evidence and scope
 
 The [registry](skills/research-workflow/references/skills-registry.json) records optional integrations, including [K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills) and [nature-skills](https://github.com/Yuan1z0825/nature-skills). Their source packages are not bundled. No external skills are needed for the core checks.
