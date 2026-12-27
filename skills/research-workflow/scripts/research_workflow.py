@@ -167,6 +167,8 @@ def verify_entries(root: Path, entries: list[dict], minimum: int = 1) -> None:
 
 
 def check_artifact(root: Path, relative: str, state: dict) -> None:
+    # local_path resolves aliases, so relative inventory paths need the same root.
+    root = root.resolve()
     path = local_path(root, relative)
     if not path.is_file() or path.stat().st_size == 0:
         raise ValueError("Missing or empty artifact")

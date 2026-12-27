@@ -94,6 +94,14 @@ class WorkflowBehavior(unittest.TestCase):
             with self.assertRaises(ValueError):
                 workflow.local_path(self.root, relative)
 
+    def test_raw_manifest_accepts_an_equivalent_project_root(self):
+        (self.root / "data/raw/input.csv").write_text("value\n1\n", encoding="utf-8")
+        self.invoke("snapshot", "--kind", "raw")
+        # Model an alias on every OS, including hosts without short names or symlinks.
+        alias = self.root / "data" / ".."
+        self.assertTrue(alias.samefile(self.root))
+        workflow.check_artifact(alias, ".research/data/raw_manifest.json", workflow.load_project(alias))
+
     def test_raw_snapshot_detects_modifications_and_new_files(self):
         raw = self.root / "data/raw/fixture.csv"
         raw.write_text("synthetic_value\n1\n", encoding="utf-8")
