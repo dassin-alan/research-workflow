@@ -94,6 +94,14 @@ class WorkflowBehavior(unittest.TestCase):
             with self.assertRaises(ValueError):
                 workflow.local_path(self.root, relative)
 
+    def test_raw_manifest_accepts_an_equivalent_project_root(self):
+        (self.root / "data/raw/input.csv").write_text("value\n1\n", encoding="utf-8")
+        self.invoke("snapshot", "--kind", "raw")
+        # Model an alias on every OS, including hosts without short names or symlinks.
+        alias = self.root / "data" / ".."
+        self.assertTrue(alias.samefile(self.root))
+        workflow.check_artifact(alias, ".research/data/raw_manifest.json", workflow.load_project(alias))
+
     def test_raw_snapshot_detects_modifications_and_new_files(self):
         raw = self.root / "data/raw/fixture.csv"
         raw.write_text("synthetic_value\n1\n", encoding="utf-8")
@@ -145,6 +153,31 @@ class WorkflowBehavior(unittest.TestCase):
         with mock.patch.object(workflow, "check_stage", return_value={"passed":True}):
             with self.assertRaisesRegex(ValueError, "cannot impersonate"):
                 workflow.review(args)
+
+    def test_archive_resolves_names_before_checking_live_files(self):
+        manifest = self.root / ".research/archive/manifest.json"
+        initial = manifest.read_bytes()
+        for alias in ("./.research/state.json", ".research//state.json"):
+            with self.subTest(alias=alias):
+                self.invoke("snapshot", "--kind", "archive", "--path", alias, expected=1)
+        self.assertEqual(manifest.read_bytes(), initial)
+
+    def test_archive_coalesces_paths_and_cannot_include_itself(self):
+        (self.root / "sample.txt").write_text("example", encoding="utf-8")
+        created = self.invoke("snapshot", "--kind", "archive", "--path", "./sample.txt", "--path", "sample.txt")
+        manifest = self.root / created["manifest"]
+        original = manifest.read_bytes()
+        self.invoke("snapshot", "--kind", "archive", "--path", "./" + created["manifest"], expected=1)
+        self.assertEqual(manifest.read_bytes(), original)
+        self.assertEqual(created["file_count"], 1)
+
+    def test_digest_uses_streaming_primitives_available_on_python_310(self):
+        import hashlib
+        content = bytes(range(256)) * 8193
+        sample = self.root / "sample.bin"
+        sample.write_bytes(content)
+        with mock.patch.object(workflow, "hashlib", spec=["sha256"], sha256=hashlib.sha256):
+            self.assertEqual(workflow.digest(sample), hashlib.sha256(content).hexdigest())
 
     def test_archive_snapshot_refuses_live_self_changing_records(self):
         result = self.invoke("snapshot", "--kind", "archive", "--path", ".research/state.json", expected=1)
