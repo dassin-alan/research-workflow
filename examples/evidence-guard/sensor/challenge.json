@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "study": "sensor",
+  "sha256": "2ee0be5263d6ca7091f0736f210d6d16592153706f64885ce59e162e13c891ac",
+  "claims": [
+    {
+      "entity": "meter-X",
+      "sample": "trial-1",
+      "metric": "output",
+      "conditions": {
+        "load": "100 ohm"
+      },
+      "kind": "measurement",
+      "id": "C1",
+      "refs": [
+        "E1"
+      ],
+      "stance": "assertion",
+      "quantity": {
+        "value": "250",
+        "unit": "V",
+        "error": "0.001"
+      }
+    }
+  ]
+}

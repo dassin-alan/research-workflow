@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence Guard"
+  short_description: "Check sample identity, units and claim strength"
+  default_prompt: "Use $evidence-guard to audit this research handoff and identify claims that exceed their cited evidence."
