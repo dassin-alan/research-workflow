@@ -1,0 +1,39 @@
+{
+  "study": "materials",
+  "records": [
+    {
+      "entity": "alloy-X",
+      "sample": "batch-A",
+      "metric": "thickness",
+      "conditions": {
+        "temperature": "20 C"
+      },
+      "kind": "measurement",
+      "id": "E1",
+      "source": "lab-A",
+      "locator": "row-1",
+      "quantity": {
+        "value": "3.5",
+        "unit": "mm",
+        "error": "0.1"
+      }
+    },
+    {
+      "entity": "alloy-X",
+      "sample": "batch-B",
+      "metric": "thickness",
+      "conditions": {
+        "temperature": "20 C"
+      },
+      "kind": "measurement",
+      "id": "E2",
+      "source": "lab-B",
+      "locator": "row-2",
+      "quantity": {
+        "value": "3.5",
+        "unit": "mm",
+        "error": "0.1"
+      }
+    }
+  ]
+}

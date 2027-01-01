@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "study": "materials",
+  "sha256": "5182a40649186c2a6c332ba95ef5f8905d8f463648768ac369ccd668b25e5e3c",
+  "claims": [
+    {
+      "entity": "alloy-X",
+      "sample": "batch-A",
+      "metric": "thickness",
+      "conditions": {
+        "temperature": "20 C"
+      },
+      "kind": "measurement",
+      "id": "C1",
+      "refs": [
+        "E1"
+      ],
+      "stance": "assertion",
+      "quantity": {
+        "value": "3.5",
+        "unit": "mm",
+        "error": "0.1"
+      }
+    }
+  ]
+}

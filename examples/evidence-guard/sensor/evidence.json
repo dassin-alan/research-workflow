@@ -1,0 +1,22 @@
+{
+  "study": "sensor",
+  "records": [
+    {
+      "entity": "meter-X",
+      "sample": "trial-1",
+      "metric": "output",
+      "conditions": {
+        "load": "100 ohm"
+      },
+      "kind": "measurement",
+      "id": "E1",
+      "source": "lab-A",
+      "locator": "row-1",
+      "quantity": {
+        "value": "0.25",
+        "unit": "V",
+        "error": "0.001"
+      }
+    }
+  ]
+}

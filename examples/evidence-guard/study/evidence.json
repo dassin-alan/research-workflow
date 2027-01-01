@@ -1,0 +1,18 @@
+{
+  "study": "study",
+  "records": [
+    {
+      "entity": "exposure-X",
+      "sample": "cohort-A",
+      "metric": "outcome-Y",
+      "conditions": {
+        "period": "week-1"
+      },
+      "kind": "association",
+      "polarity": "positive",
+      "id": "E1",
+      "source": "survey",
+      "locator": "table-2"
+    }
+  ]
+}

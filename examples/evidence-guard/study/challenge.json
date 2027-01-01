@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "study": "study",
+  "sha256": "f1dcfbda4c35a4e5569350d9fb49335e78ee76b7a49f8a03a12ac514bd3ffbc7",
+  "claims": [
+    {
+      "entity": "exposure-X",
+      "sample": "cohort-A",
+      "metric": "outcome-Y",
+      "conditions": {
+        "period": "week-1"
+      },
+      "kind": "causal",
+      "polarity": "positive",
+      "id": "C1",
+      "refs": [
+        "E1"
+      ],
+      "stance": "assertion"
+    }
+  ]
+}
