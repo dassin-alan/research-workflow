@@ -1,5 +1,7 @@
 # Research Workflow
 
+[Run four studies](examples/studies/README.md) on sensor leakage, high-slag concrete, thermal inversion and a misreported percentage.
+
 Three independently installable skills for research records, evidence checks and sensor diagnostics. The workflow tracks evidence from a question to an archive. The sensor checks work on arrays without a workflow project.
 
 | Skill | Use it for | Requirements |
