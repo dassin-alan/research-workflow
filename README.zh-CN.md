@@ -1,5 +1,7 @@
 # Research Workflow · 科研工作流
 
+[复现四个案例](examples/studies/README.md)，包括时序泄漏、真实混凝土数据的分组留出、热响应反演与百分比反例。
+
 [English](README.md) · [研究阶段与归档](skills/research-workflow/references/usage.md) · [信号诊断](skills/physics-signal-modeling/SKILL.md)
 
 仓库提供三个可独立安装的 Skill。Research Workflow 记录研究过程，Evidence Guard 核对主张与证据，Physics Signal Modeling 检查传感器数据。分别复制 `skills/` 下需要的完整目录即可，保留已有定制。
