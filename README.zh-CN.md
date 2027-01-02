@@ -50,4 +50,15 @@ python -m unittest discover -s tests -p test_guard.py -v
 python -m unittest discover -s tests -v
 ~~~
 
-公开样例全部为合成记录。真实研究数据、审阅记录和可识别信息应留在获准的本地环境。
+## 四个研究案例的独立复算
+
+[研究案例与来源](examples/studies/README.md)包含三个合成实验和一个真实公开数据案例。混凝土案例使用 Yeh 的 UCI 抗压强度数据集，原始 1,030 行，授权为 CC BY 4.0。私人数据、审阅记录和可识别信息应留在获准的本地环境。
+
+使用 Python 3.10 及以上和 NumPy 2.2.6，在仓库根目录指定不存在的输出目录。
+
+~~~sh
+python examples/studies/run.py run01
+python examples/studies/recompute.py run01
+~~~
+
+复算器检查文件清单、时间序列的时序留出误差、混凝土配方分组和独立拟合结果、冷却曲线的时间常数与剖面区间，以及检测率的分母和百分数。混凝土测试集包含 86 种配方、177 行观测。按观测等权时平均绝对误差为 7.46 MPa，改按配方等权为 7.21 MPa。两者回答的问题不同。所有结果仅经过自动化核对，缺少外部实验室验证和科研人员审阅。
