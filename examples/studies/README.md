@@ -4,12 +4,13 @@ Use Python 3.10+ with NumPy 2.2.6 from the repository root. Choose a fresh direc
 
 ~~~sh
 python examples/studies/run.py run01
+python examples/studies/recompute.py run01
 python skills/evidence-guard/scripts/check.py --root run01/D
 python skills/evidence-guard/scripts/check.py --root run01/D --challenge
 python ../modeling-workflow-skills/skills/paper-claim-audit/scripts/check.py --root run01/D
 ~~~
 
-The last command is an optional independent recomputation using [Paper Trace](https://github.com/dassin-alan/modeling-workflow-skills). Expect PASS, BLOCKED (exit 2) and PASS. Preserve the original manifest before auditing modified copies. Generating a new digest for edited data would accept that edit as a new baseline.
+The last command is an optional independent recomputation using [Paper Trace](https://github.com/dassin-alan/modeling-workflow-skills). Expect the recomputation to pass. The two Evidence Guard calls and Paper Trace should yield PASS, BLOCKED (exit 2) and PASS respectively. Preserve the original manifest before auditing modified copies. Generating a new digest for edited data would accept that edit as a new baseline.
 
 | Study | Protocol and result | Counterexample |
 | --- | --- | --- |
@@ -19,6 +20,17 @@ The last command is an optional independent recomputation using [Paper Trace](ht
 | D · Claim | Count the test rows of counts.csv. Compare E1 with C1 and recompute the ratio and its chart from 73 successes in 100 trials. Keep calibration rows separate. | The challenge changes 73% to 0.73%. The generated evidence baseline demonstrates the protocol. It has no independent human approval. |
 
 The output includes input identifiers, split rows or raw signals, results, reports, a figure for D and a versioned file inventory. A, C and D are synthetic. These examples have automated checks only. No causal, clinical or production inference follows.
+
+## Independent checks
+
+[Recompute](recompute.py) reads an existing run and the tracked input data. It checks the inventory and the generator revision, then checks selected quantities using separate calculations.
+
+* A uses centered covariance for the chronological regressions.
+* B reconstructs the split from the original source rows, solves the fit by QR and checks each held-out prediction. Averaging the errors within each of 86 formulations before averaging across formulations gives 7.21 MPa. Equal weight for each of the 177 observations gives 7.46 MPa. Repeated ages account for the difference in weighting.
+* C uses scalar exponentials and a separate sum of squared errors at each time constant.
+* D checks the test denominator, count, percentage and the marker in the generated paper.
+
+Run the [negative controls](../../tests/test_study_audit.py) with `python -m unittest discover -s tests -p test_study_audit.py`. They remove a predictions file and change four reported results, updating the inventory in each numerical case. All five modifications must be blocked. The checker does not authenticate the archive or independently reproduce the random split and bootstrap interval. Retain an external reference to the original manifest for provenance.
 
 ## Data credit
 
