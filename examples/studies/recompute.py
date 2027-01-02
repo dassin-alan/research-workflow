@@ -118,7 +118,9 @@ def claim(folder):
     hits = sum(int(r["hits"]) for r in rows)
     require(n == 100 and hits == read(folder / "result.json")["test_hits"], "D/test_hits")
     percent = hits * 100 / n
-    require(f"{percent:g}%<!-- claim:C1 -->" in (folder / "paper.md").read_text(encoding="utf-8"), "D/paper")
+    expected = f"The test batch detected {hits}%<!-- claim:C1 --> of its trials."
+    lines = (folder / "paper.md").read_text(encoding="utf-8").splitlines()
+    require([line for line in lines if "<!-- claim:C1 -->" in line] == [expected], "D/paper")
     close(float(read(folder / "guard.json")["claims"][0]["quantity"]["value"]), percent, "D/claim")
     require(read(folder / "trace.json")["claims"][0]["counts"] == [hits, n], "D/counts")
 

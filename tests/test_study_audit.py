@@ -47,3 +47,25 @@ class Recompute(unittest.TestCase):
                 record["files"][study + "/result.json"] = hashlib.sha256(target.read_bytes()).hexdigest()
                 manifest.write_text(json.dumps(record), encoding="utf8")
                 self.check(out, 2, study + "/"+field)
+
+    def test_modified_paper_is_blocked_even_with_a_new_inventory(self):
+        line = "The test batch detected 73%<!-- claim:C1 --> of its trials."
+        cases = [
+            ("added_digit", line.replace("73%", "173%")),
+            ("decimal", line.replace("73%", "0.73%")),
+            ("negative", line.replace("73%", "-73%")),
+            ("duplicate_line", line + "\n" + line),
+            ("duplicate_marker", line.replace("of its trials.", "73%<!-- claim:C1 --> of its trials.")),
+        ]
+        for name, replacement in cases:
+            with self.subTest(case=name):
+                out = shutil.copytree(self.original, self.folder / name)
+                paper = out / "D/paper.md"
+                original = paper.read_text(encoding="utf8")
+                self.assertEqual(1, original.count(line))
+                paper.write_text(original.replace(line, replacement), encoding="utf8")
+                manifest = out / "manifest.json"
+                record = json.loads(manifest.read_text(encoding="utf8"))
+                record["files"]["D/paper.md"] = hashlib.sha256(paper.read_bytes()).hexdigest()
+                manifest.write_text(json.dumps(record), encoding="utf8")
+                self.check(out, 2, "D/paper")
